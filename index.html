@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NinjaStudy</title>
+
+    <style>
+        /* Estilos básicos só pra deixar o layout organizado */
+        body {
+            background: #eee;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 20px;
+        }
+
+        .wrap {
+            max-width: 620px;
+            background: #fff;
+            margin: auto;
+            padding: 18px;
+            border-radius: 8px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.15);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            background: #4CAF50;
+            color: #fff;
+            border: 0;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .item {
+            background: #f3f3f3;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+    <h2 style="text-align:center; margin-bottom: 10px;">NinjaStudy - Lista de Estudos</h2>
+
+    <!-- Inputs que o usuário preenche -->
+    <input type="text" id="campoMateria" placeholder="Matéria">
+    <input type="number" id="campoTempo" placeholder="Tempo (min)">
+    <input type="date" id="campoData">
+    
+    <!-- Priorização de tarefas -->
+    <select id="campoPrioridade">
+        <option value="3">Muito importante</option>
+        <option value="2">Importante</option>
+        <option value="1">Normal</option>
+    </select>
+
+    <button id="btnAdd">Adicionar</button>
+
+    <!-- Aqui a lista aparece -->
+    <div id="areaLista" style="margin-top:20px;"></div>
+</div>
+
+
+<script>
+    /* Lista onde irá guardar os estudos */
+    let tarefas = [];
+
+    // Pegando os elementos 
+    const materia = document.getElementById("campoMateria");
+    const tempo = document.getElementById("campoTempo");
+    const data = document.getElementById("campoData");
+    const prioridade = document.getElementById("campoPrioridade");
+    const lista = document.getElementById("areaLista");
+
+    // Ação ao clicar no botão
+    document.getElementById("btnAdd").onclick = function () {
+
+        // Evita adicionar item incompleto
+        if (materia.value === "" || tempo.value === "" || data.value === "") {
+            alert("Preencha todos os campos.");
+            return;
+        }
+
+        // Objeto com os dados do estudo
+        const estudo = {
+            mat: materia.value,
+            t: tempo.value,
+            dt: data.value,
+            p: parseInt(prioridade.value)
+        };
+
+        // Adiciona na lista
+        tarefas.push(estudo);
+
+        // Ordena deixando os mais importantes no topo
+        tarefas.sort((a, b) => b.p - a.p);
+
+        mostrar();  // atualiza interface
+        limpar();   // limpa o formulário
+    }
+
+    // Só limpa os campos depois de adicionar
+    function limpar() {
+        materia.value = "";
+        tempo.value = "";
+        data.value = "";
+        prioridade.value = "3";
+    }
+
+    // Renderiza cada estudo na tela
+    function mostrar() {
+        lista.innerHTML = "";
+
+        tarefas.forEach(function (item) {
+            const bloco = document.createElement("div");
+            bloco.className = "item";
+
+            bloco.innerHTML = `
+                <strong>Matéria:</strong> ${item.mat}<br>
+                <strong>Tempo:</strong> ${item.t} min<br>
+                <strong>Data:</strong> ${item.dt}<br>
+                <strong>Prioridade:</strong> ${item.p}
+            `;
+
+            lista.appendChild(bloco);
+        });
+    }
+</script>
+
+</body>
+</html>
